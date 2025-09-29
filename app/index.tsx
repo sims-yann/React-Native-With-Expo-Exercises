@@ -1,70 +1,38 @@
 import React, { useState } from 'react';
-import { Button, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Button, StyleSheet, TextInput, View, ScrollView, Text } from 'react-native';
 
 export default function App() {
-  const [count, setCount] = useState(0);
-  const [name, setName] = useState("");
-  const [color, setColor] = useState("");
+  const [curr_task, setCurrTask] = useState("");
+  const [task, setTask] = useState<string[]>([]);
 
   return (
-    <ScrollView>
-
-      <View>
-        <Text>Enter the color you want for the background: </Text>
-        <TextInput
+    <View style={styles.container}>
+      <TextInput
         style={styles.input}
-        placeholder='Enter color either name or code'
-        value={color}
-        onChangeText={text => setColor(text)}/>
-      </View>
+        placeholder='Enter a task'
+        value={curr_task}
+        onChangeText={text => setCurrTask(text)} />
+      <Button
+        title='Add task'
+        onPress={() => {
+          if (curr_task.trim() !== '') {
+            setTask([...task, curr_task]);
+            setCurrTask("");
+          }
+        }} />
+      <ScrollView style={styles.list}>
+        {task.length === 0 ? (
+          <Text style={styles.empty}>No tasks yet</Text>
+        ) : (
+          task.map((item, index) => (
+            <Text key={index} style={styles.task}>
+              • {item}
+            </Text>
+          ))
+        )}
+      </ScrollView>
+    </View>
 
-      {/* Textinput and handling */}
-      <View>
-        <Text>Welcome, fellow: </Text>
-        <TextInput
-          style={styles.input}
-          value={name}
-          placeholder='Enter your name'
-          onChangeText={text => setName(text)} />
-        {/* Greeting text */}
-        <Text style={styles.greeting}>
-          {name ? `Hello, ${name}!` : 'Hello!'}
-        </Text>
-      </View>
-
-      {/* Counting app */}
-      <View style={styles.container}>
-        <Text>Press any button to change counter</Text>
-        <Text>Count: {count}</Text>
-        <Button title='Increase' onPress={() => setCount(count + 1)} />
-        <Button title='Decrease' onPress={() => setCount(count - 1)} />
-        <Button title='Reload to zero' onPress={() => setCount(0)} />
-      </View>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-      <Text>Hello, world!</Text>
-    </ScrollView>
   );
 }
 
@@ -91,5 +59,17 @@ const styles = StyleSheet.create({
   greeting: {
     fontSize: 24,
     fontWeight: 'bold',
+  },
+  list: {
+    marginTop: 20,
+  },
+  task: {
+    fontSize: 18,
+    paddingVertical: 5,
+  },
+  empty: {
+    textAlign: 'center',
+    fontStyle: 'italic',
+    color: '#666',
   },
 });
