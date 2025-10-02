@@ -1,40 +1,6 @@
+import { Link } from 'expo-router';
 import * as React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-// Create a stack navigator
-const Stack = createNativeStackNavigator();
-
-// Screen components
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
-type RootStackParamList = {
-  Home: undefined;
-  About: undefined;
-};
-
-type HomeScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
-
-function HomeScreen({ navigation }: { navigation: HomeScreenNavigationProp }) {
-  return (
-    <View style={styles.container}>
-      <Navbar title="Home" />
-      <Text style={styles.text}>This is the Home Screen</Text>
-      <Footer navigation={navigation} />
-    </View>
-  );
-}
-
-function AboutScreen({ navigation }: { navigation: HomeScreenNavigationProp }) {
-  return (
-    <View style={styles.container}>
-      <Navbar title="About" />
-      <Text style={styles.text}>This is the About Screen</Text>
-      <Footer navigation={navigation} />
-    </View>
-  );
-}
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 // Navbar component
 function Navbar({ title }: { title: string }) {
@@ -46,28 +12,31 @@ function Navbar({ title }: { title: string }) {
 }
 
 // Footer component
-function Footer({ navigation }: { navigation: HomeScreenNavigationProp }) {
+function Footer() {
   return (
     <View style={styles.footer}>
-      <Text style={styles.link} onPress={() => navigation.navigate('Home')}>
-        Home
-      </Text>
-      <Text style={styles.link} onPress={() => navigation.navigate('About')}>
-        About
-      </Text>
+      <Link href="/" asChild>
+        <Pressable>
+          <Text style={styles.link}>Home</Text>
+        </Pressable>
+      </Link>
+      <Link href="./about" asChild>
+        <Pressable>
+          <Text style={styles.link}>About</Text>
+        </Pressable>
+      </Link>
     </View>
   );
 }
 
-// App entry
-export default function App() {
+// Home Screen (index.tsx)
+export default function HomeScreen() {
   return (
-    <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="Home" component={HomeScreen} />
-        <Stack.Screen name="About" component={AboutScreen} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <View style={styles.container}>
+      <Navbar title="Home" />
+      <Text style={styles.text}>This is the Home Screen</Text>
+      <Footer />
+    </View>
   );
 }
 
